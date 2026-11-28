@@ -7,6 +7,7 @@ import Consents from './pages/Consents';
 import Beneficiaries from './pages/Beneficiaries';
 import Payments from './pages/Payments';
 import ProtectedRoute from './components/ProtectedRoute';
+import Closures from './pages/Closures';
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
       <Route path="/beneficiaries" element={<ProtectedRoute><Beneficiaries /></ProtectedRoute>} />
       <Route path="/payments" element={<ProtectedRoute><Payments /></ProtectedRoute>} />
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
+      <Route path="/closures" element={<ProtectedRoute><Closures /></ProtectedRoute>} />
     </Routes>
   );
 }
