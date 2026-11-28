@@ -38,4 +38,18 @@ public class PaymentController {
             @PathVariable Long id, @RequestParam Long userId, @Valid @RequestBody ConfirmMfaRequest request) {
         return paymentService.confirmMfa(id, userId, request);
     }
+    @GetMapping("/api/admin/payments/held")
+    public List<PaymentResponse> listHeld() {
+        return paymentService.listHeldForReview();
+    }
+
+    @PostMapping("/api/admin/payments/{id}/approve")
+    public PaymentResponse adminApprove(@PathVariable Long id, @RequestParam Long reviewerId) {
+        return paymentService.adminApprove(id, reviewerId);
+    }
+
+    @PostMapping("/api/admin/payments/{id}/reject")
+    public PaymentResponse adminReject(@PathVariable Long id, @RequestParam Long reviewerId) {
+        return paymentService.adminReject(id, reviewerId);
+    }
 }

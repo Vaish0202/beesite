@@ -84,6 +84,11 @@ spring:
               predicates:
                 - Path=/api/admin/audit-logs/**
 
+            - id: banking-core-admin-payments
+              uri: http://localhost:8083
+              predicates:
+                - Path=/api/admin/payments/**
+
 management:
   endpoint:
     gateway:
@@ -103,3 +108,5 @@ logging:
 
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n"
+
+

@@ -182,4 +182,47 @@ public class PaymentService {
                 .createdAt(p.getCreatedAt())
                 .build();
     }
+
+    // Admin-facing — lists every user's held payments, not scoped to a single
+// userId, since the reviewer is a different user than the payment's owner.
+// Same "no role check yet" caveat as FdClosureService/AccountClosureService
+// from Day 13 — real enforcement comes with JWT role propagation later.
+    public List<PaymentResponse> listHeldForReview() {
+        return paymentRequestRepository.findByStatusOrderByCreatedAtDesc("HELD_FOR_REVIEW")
+                .stream().map(this::toResponse).toList();
+    }
+
+    @Transactional
+    public PaymentResponse adminApprove(Long paymentId, Long reviewerId) {
+        PaymentRequest payment = paymentRequestRepository.findById(paymentId)
+                .orElseThrow(() -> new ApiException("Payment not found", HttpStatus.NOT_FOUND));
+
+        if (!"HELD_FOR_REVIEW".equals(payment.getStatus())) {
+            throw new ApiException("Only payments HELD_FOR_REVIEW can be approved here", HttpStatus.BAD_REQUEST);
+        }
+
+        LinkedBankAccount account = linkedBankAccountRepository.findById(payment.getFromAccountId())
+                .orElseThrow(() -> new ApiException("Account not found", HttpStatus.NOT_FOUND));
+        Beneficiary beneficiary = beneficiaryRepository.findById(payment.getBeneficiaryId())
+                .orElseThrow(() -> new ApiException("Beneficiary not found", HttpStatus.NOT_FOUND));
+
+        executePayment(payment, account, beneficiary);
+        PaymentRequest saved = paymentRequestRepository.save(payment);
+        return toResponse(saved);
+    }
+
+    @Transactional
+    public PaymentResponse adminReject(Long paymentId, Long reviewerId) {
+        PaymentRequest payment = paymentRequestRepository.findById(paymentId)
+                .orElseThrow(() -> new ApiException("Payment not found", HttpStatus.NOT_FOUND));
+
+        if (!"HELD_FOR_REVIEW".equals(payment.getStatus())) {
+            throw new ApiException("Only payments HELD_FOR_REVIEW can be rejected here", HttpStatus.BAD_REQUEST);
+        }
+
+        payment.setStatus("REJECTED");
+        PaymentRequest saved = paymentRequestRepository.save(payment);
+        return toResponse(saved);
+    }
 }
+

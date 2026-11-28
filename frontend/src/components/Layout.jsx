@@ -9,6 +9,7 @@ const navItems = [
   { to: '/payments', label: 'Payments' },
   { to: '/closures', label: 'Closure Requests' },
     { to: '/documents', label: 'Documents' },
+    { to: '/fraud-review', label: 'Fraud Review' },
 ];
 
 export default function Layout({ children }) {
