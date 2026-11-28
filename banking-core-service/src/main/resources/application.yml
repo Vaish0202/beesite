@@ -27,3 +27,11 @@ internal-services:
 
   fraud-service:
     base-url: http://localhost:8085
+
+logging:
+  level:
+    root: INFO
+    com.unibank.bankingcore: DEBUG
+    org.springframework.web: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n"
