@@ -8,6 +8,7 @@ const navItems = [
   { to: '/beneficiaries', label: 'Beneficiaries' },
   { to: '/payments', label: 'Payments' },
   { to: '/closures', label: 'Closure Requests' },
+    { to: '/documents', label: 'Documents' },
 ];
 
 export default function Layout({ children }) {
