@@ -10,6 +10,7 @@ const navItems = [
   { to: '/closures', label: 'Closure Requests' },
     { to: '/documents', label: 'Documents' },
     { to: '/fraud-review', label: 'Fraud Review' },
+    { to: '/audit-logs', label: 'Audit Logs' },
 ];
 
 export default function Layout({ children }) {

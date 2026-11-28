@@ -10,6 +10,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import Closures from './pages/Closures';
 import Documents from './pages/Documents';
 import FraudReview from './pages/FraudReview';
+import AuditLogs from './pages/AuditLogs';
 
 export default function App() {
   return (
@@ -25,6 +26,7 @@ export default function App() {
       <Route path="/closures" element={<ProtectedRoute><Closures /></ProtectedRoute>} />
       <Route path="/documents" element={<ProtectedRoute><Documents /></ProtectedRoute>} />
       <Route path="/fraud-review" element={<ProtectedRoute><FraudReview /></ProtectedRoute>} />
+      <Route path="/audit-logs" element={<ProtectedRoute><AuditLogs /></ProtectedRoute>} />
     </Routes>
   );
 }
