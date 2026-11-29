@@ -1,3 +1,16 @@
+package com.unibank.fraud.service;
+
+import com.unibank.fraud.client.MlFraudClient;
+import com.unibank.fraud.dto.FraudScoreRequest;
+import com.unibank.fraud.dto.FraudScoreResponse;
+import com.unibank.fraud.entity.FraudScore;
+import com.unibank.fraud.repository.FraudScoreRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Map;
+
 @Service
 @RequiredArgsConstructor
 public class FraudService {
@@ -6,6 +19,7 @@ public class FraudService {
     private final FraudScoreRepository fraudScoreRepository;
     private final MlFraudClient mlFraudClient;
 
+    @SuppressWarnings("unchecked")
     public FraudScoreResponse score(FraudScoreRequest request) {
         var mlResult = mlFraudClient.scoreViaMl(request);
 
@@ -16,7 +30,7 @@ public class FraudService {
 
         if (mlResult.isPresent()) {
             Map<String, Object> ml = mlResult.get();
-            score = (Integer) ml.get("score");
+            score = ((Number) ml.get("score")).intValue();
             riskLevel = (String) ml.get("riskLevel");
             reasons = (List<String>) ml.get("reasons");
             modelVersion = (String) ml.get("modelVersion");
